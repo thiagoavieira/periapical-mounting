@@ -3,6 +3,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![Results license: CC BY 4.0](https://img.shields.io/badge/results-CC%20BY%204.0-green)](results/LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35199832-blue)](https://doi.org/10.6084/m9.figshare.35199832)
 
 Code and released results for classifying periapical radiographs into the 14 slots of a full-mouth
 chart and for mounting a whole series by assigning distinct slots to its images.
@@ -106,7 +107,7 @@ docs/DATA.md              data layout, environment variables, released files
 
 ## Citation
 
-Companion code of *Mounting Full-Mouth Periapical Series with Deep Learning: Blind Agreement with Radiologists* (ACM SAC 2027). The joint assignment was defined after the pilot, so its gain is exploratory. GitHub's "Cite this repository" reads `CITATION.cff`; a DOI will be added with the first archived release.
+Companion code of *Mounting Full-Mouth Periapical Series with Deep Learning: Blind Agreement with Radiologists* (ACM SAC 2027). The joint assignment was defined after the pilot, so its gain is exploratory. GitHub's "Cite this repository" reads `CITATION.cff`; archived release: [doi:10.6084/m9.figshare.35199832](https://doi.org/10.6084/m9.figshare.35199832).
 
 ## License
 
