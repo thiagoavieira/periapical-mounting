@@ -1,0 +1,39 @@
+{
+  "folds": 5,
+  "seed": 0,
+  "test_frac": 0.15,
+  "neardup_hamming": 6,
+  "neardup_pairs_merged": 83,
+  "n_total": 4297,
+  "n_cv": 3990,
+  "n_test": 307,
+  "cv_class_counts": {
+    "adequate": 2700,
+    "inadequate": 1290
+  },
+  "test_class_counts": {
+    "adequate": 213,
+    "inadequate": 94
+  },
+  "fold_val_sizes": {
+    "0": 738,
+    "1": 1005,
+    "2": 621,
+    "3": 764,
+    "4": 862
+  },
+  "fold_train_sizes": {
+    "0": 3252,
+    "1": 2985,
+    "2": 3369,
+    "3": 3226,
+    "4": 3128
+  },
+  "balance_train": "none",
+  "train_cap_per_class": null,
+  "classes": [
+    "adequate",
+    "inadequate"
+  ],
+  "note": "treino \u00e9 balanceado POR FOLD em train.py; val/teste naturais; nada descartado"
+}

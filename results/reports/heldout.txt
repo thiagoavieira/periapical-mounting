@@ -1,0 +1,11 @@
+region macro-F1 by seed 0.8775, 0.8901, 0.8793; mean 0.8823, sd 0.0068 over 3 seeds
+region seed0: n 624 groups 112 macro-F1 0.8775 group-bootstrap 95% [0.844, 0.900] (half-width 0.028)
+region seed1: n 624 groups 112 macro-F1 0.8901 group-bootstrap 95% [0.863, 0.915] (half-width 0.026)
+region seed2: n 624 groups 112 macro-F1 0.8793 group-bootstrap 95% [0.842, 0.904] (half-width 0.031)
+region (grouped validation) seed0: n 624 groups 112 macro-F1 0.8847 group-bootstrap 95% [0.857, 0.907] (half-width 0.025)
+quality seed0: n 307 groups 79 macro-F1 0.7302 group-bootstrap 95% [0.667, 0.784] (half-width 0.059)
+
+Held-out construction: all groups=112; eligible groups=62; excluded singleton-region groups=50; images per draw=354; median regions=3; range=2-14; eligible groups spanning multiple patient ids=3.
+Served held-out errors: total=74, opposite-side=15, cross-arch=9, cross-arch inadequate=7.
+Held-out adequate: correct=389/421, accuracy=92.4%, errors=32.
+Held-out inadequate: correct=161/203, accuracy=79.3%, errors=42.

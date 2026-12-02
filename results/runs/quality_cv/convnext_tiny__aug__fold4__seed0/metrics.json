@@ -1,0 +1,32 @@
+{
+  "run_id": "convnext_tiny__aug__fold4__seed0",
+  "mode": "cv",
+  "arch": "convnext_tiny",
+  "aug": "aug",
+  "fold": 4,
+  "seed": 0,
+  "batch_size": 96,
+  "best_val_macro_f1": 0.8019431066882736,
+  "best_epoch": 17,
+  "total_train_s": 293,
+  "val_metrics": {
+    "accuracy": 0.8248259860788864,
+    "balanced_accuracy": 0.8006332373882745,
+    "macro_f1": 0.8019431066882736,
+    "weighted_f1": 0.824435493256521,
+    "per_class": {
+      "adequate": {
+        "precision": 0.8655172413793103,
+        "recall": 0.8730434782608696,
+        "f1": 0.8692640692640693
+      },
+      "inadequate": {
+        "precision": 0.7411347517730497,
+        "recall": 0.7282229965156795,
+        "f1": 0.7346221441124781
+      }
+    }
+  },
+  "n_train": 3128,
+  "n_val": 862
+}

@@ -1,0 +1,122 @@
+rows: 257; readers: 11; series: 24
+Wilson intervals treat images as independent; images are clustered in readers, so they are too narrow.
+
+0. AGREEMENT AND KAPPA
+  agreement, first placement: 213/257 = 82.9% (Wilson 95% CI 77.8 to 87.0)
+  agreement, final slot:      221/257 = 86.0% (Wilson 95% CI 81.2 to 89.7)
+  Cohen's kappa first_placed_slot: 0.816 (cluster bootstrap 95% CI 0.760 to 0.868)
+  Cohen's kappa final_slot: 0.849 (cluster bootstrap 95% CI 0.805 to 0.894)
+
+1. AGREEMENT (FIRST PLACEMENT) BY MODEL SCORE BIN
+  score quantiles: min 0.433, p10 0.870, p25 0.912, median 0.926, p75 0.938, p90 0.949, max 0.965
+       <0.70: 4/12 = 33.3% (Wilson 95% CI 13.8 to 60.9)
+   0.70-0.90: 25/37 = 67.6% (Wilson 95% CI 51.5 to 80.4)
+   0.90-0.95: 162/185 = 87.6% (Wilson 95% CI 82.0 to 91.6)
+      >=0.95: 22/23 = 95.7% (Wilson 95% CI 79.0 to 99.2)
+  quartile bins (equal counts):
+          (0.432, 0.912]: 44/65 = 67.7% (Wilson 95% CI 55.6 to 77.8)
+          (0.912, 0.926]: 56/64 = 87.5% (Wilson 95% CI 77.2 to 93.5)
+          (0.926, 0.938]: 56/64 = 87.5% (Wilson 95% CI 77.2 to 93.5)
+          (0.938, 0.965]: 57/64 = 89.1% (Wilson 95% CI 79.1 to 94.6)
+
+2. SCORE COMPRESSION UNDER LABEL SMOOTHING
+  label smoothing 0.1 over 14 classes gives the true class a training target of 0.9071 (other classes 0.0071).
+  share of scores >= 0.8500: 91.4% (235 images)
+  share of scores >= 0.9000: 80.9% (208 images)
+  share of scores >= 0.9071: 80.5% (207 images)
+  share of scores >= 0.9300: 40.9% (105 images)
+  share of scores >= 0.9500: 8.9% (23 images)
+  scores within +-0.05 of the target (0.857 to 0.957): 87.2%
+  scores below 0.70: 12 images
+
+3. SCORE OF AGREEING VS DISAGREEING IMAGES (first placement)
+  agreeing    n=213: median 0.928, IQR 0.916 to 0.938
+  disagreeing n= 44: median 0.915, IQR 0.851 to 0.930
+  AUROC of the score for agreement: 0.664
+  disagreeing images with score >= 0.90: 24 of 44
+
+4. AGREEMENT PER FIRST-PLACED SLOT, NEXT TO HELD-OUT F1 (chart order)
+  slot     n agree   rate    Wilson 95% CI pilotF1 HO-F1 s0 HO-F1 mean3 HO-rec s0 HO n
+  MSD     17    15  88.2%   65.7 to  96.7%   0.789    0.865   0.861+-0.029     0.889   54
+  PMSD    22    11  50.0%   30.7 to  69.3%   0.647    0.800   0.806+-0.020     0.744   43
+  ILCSD   15    15 100.0%   79.6 to 100.0%   0.789    0.940   0.932+-0.014     0.951   41
+  ICS     22    18  81.8%   61.5 to  92.7%   0.900    0.980   0.956+-0.026     1.000   49
+  ILCSE   20    19  95.0%   76.4 to  99.1%   0.884    0.966   0.965+-0.023     0.977   43
+  PMSE    20     9  45.0%   25.8 to  65.8%   0.600    0.850   0.854+-0.004     0.895   38
+  MSE     18    17  94.4%   74.2 to  99.0%   0.739    0.870   0.861+-0.009     0.839   56
+  MID     16    14  87.5%   64.0 to  96.5%   0.903    0.930   0.922+-0.014     0.930   57
+  PMID    17    15  88.2%   65.7 to  96.7%   0.882    0.900   0.879+-0.020     0.878   41
+  CID     18    16  88.9%   67.2 to  96.9%   0.914    0.944   0.967+-0.021     0.971   35
+  II      19    17  89.5%   68.6 to  97.1%   0.872    0.923   0.920+-0.009     0.923   39
+  CIE     19    16  84.2%   62.4 to  94.5%   0.842    0.870   0.868+-0.015     0.833   36
+  PMIE    17    15  88.2%   65.7 to  96.7%   0.909    0.618   0.700+-0.074     0.600   35
+  MIE     17    16  94.1%   73.0 to  99.0%   0.914    0.831   0.862+-0.028     0.860   57
+  Spearman over 14 slots: pilot agreement vs held-out F1 seed 0 0.32; vs 3-seed mean F1 0.40; pilot F1 vs held-out F1 seed 0 0.27; pilot agreement vs held-out recall seed 0 0.22
+  premolar slots (PMSD, PMSE, PMID, PMIE): 50/76 = 65.8% (Wilson 95% CI 54.6 to 75.5)
+  molar slots (MSD, MSE, MID, MIE): 62/68 = 91.2% (Wilson 95% CI 82.1 to 95.9)
+  anterior slots (ILCSD, ICS, ILCSE, CID, II, CIE): 101/113 = 89.4% (Wilson 95% CI 82.4 to 93.8)
+
+5. DISAGREEMENTS (first placement != prediction)
+  44 disagreements; most frequent (placed -> predicted):
+     PMSE -> MSE    9  [premolar<->molar, same arch and side]
+     PMSD -> MSD    6  [premolar<->molar, same arch and side]
+     PMSD -> ILCSD  4  [adjacent slot, same arch (other)]
+      ICS -> ILCSD  2  [adjacent slot, same arch (other)]
+      CIE -> II     2  [adjacent slot, same arch (other)]
+     PMIE -> MIE    2  [premolar<->molar, same arch and side]
+       II -> CIE    2  [adjacent slot, same arch (other)]
+      MID -> PMID   2  [premolar<->molar, same arch and side]
+      ICS -> ILCSE  2  [adjacent slot, same arch (other)]
+     PMSE -> ILCSE  2  [adjacent slot, same arch (other)]
+  pairs seen once: 11
+    premolar<->molar, same arch and side: 23 (52%)
+    adjacent slot, same arch (other): 16 (36%)
+    mirror slot, other side: 3 (7%)
+    cross-arch: 1 (2%)
+    same arch, non-adjacent: 1 (2%)
+
+6. PER READER (first placement)
+  reader   1: series 3, images  36, agreement 32/36 = 88.9% (Wilson 95% CI 74.7 to 95.6), kappa 0.880, slot changes 2
+  reader   2: series 3, images  27, agreement 19/27 = 70.4% (Wilson 95% CI 51.5 to 84.1), kappa 0.681, slot changes 4
+  reader   3: series 3, images  24, agreement 17/24 = 70.8% (Wilson 95% CI 50.8 to 85.1), kappa 0.686, slot changes 3
+  reader   4: series 3, images  27, agreement 24/27 = 88.9% (Wilson 95% CI 71.9 to 96.1), kappa 0.880, slot changes 0
+  reader   5: series 1, images  14, agreement 14/14 = 100.0% (Wilson 95% CI 78.5 to 100.0), kappa 1.000, slot changes 0
+  reader   6: series 2, images  22, agreement 20/22 = 90.9% (Wilson 95% CI 72.2 to 97.5), kappa 0.902, slot changes 0
+  reader   7: series 2, images  27, agreement 24/27 = 88.9% (Wilson 95% CI 71.9 to 96.1), kappa 0.880, slot changes 0
+  reader   8: series 2, images  22, agreement 18/22 = 81.8% (Wilson 95% CI 61.5 to 92.7), kappa 0.804, slot changes 2
+  reader   9: series 1, images  11, agreement 7/11 = 63.6% (Wilson 95% CI 35.4 to 84.8), kappa 0.607, slot changes 3
+  reader  10: series 2, images  25, agreement 20/25 = 80.0% (Wilson 95% CI 60.9 to 91.1), kappa 0.783, slot changes 0
+  reader  11: series 2, images  22, agreement 18/22 = 81.8% (Wilson 95% CI 61.5 to 92.7), kappa 0.804, slot changes 0
+  reader agreement: median 81.8%, range 63.6% to 100.0%; images per reader 11 to 36
+
+7. SELF-CORRECTIONS (first placement != final slot)
+  images whose slot changed after the first placement: 14 of 257 (5.4%)
+    moved onto the model's slot: 9; away from it: 1; between two other slots: 4
+    net change in agreeing images: +8 (first 213 -> final 221)
+
+8. SERIES SIZE (analysed images per series)
+  24 series: 11 complete with 14 images, 13 partial with 4 to 13 images; series per reader 1 to 3
+  agreement in complete series 136/154 = 88.3% (Wilson 95% CI 82.3 to 92.5); in partial series 77/103 = 74.8% (Wilson 95% CI 65.6 to 82.2)
+
+Cluster-bootstrap intervals over readers, per-image vs joint:
+first_placed_slot  per-image agreement 82.9% (77.7 to 87.7) kappa 0.816 (0.760 to 0.868)
+first_placed_slot  joint     agreement 88.3% (82.8 to 93.8) kappa 0.874 (0.815 to 0.933)
+final_slot         per-image agreement 86.0% (81.9 to 90.2) kappa 0.849 (0.805 to 0.894)
+final_slot         joint     agreement 91.1% (85.1 to 96.4) kappa 0.904 (0.840 to 0.961)
+
+Per-slot agreement with reader-cluster intervals (descriptive):
+slot,n,per_image,per_image_lo,per_image_hi,joint,joint_lo,joint_hi
+MSD,17,0.882353,0.687500,1.000000,0.823529,0.615385,1.000000
+PMSD,22,0.500000,0.380952,0.636364,0.590909,0.428571,0.777778
+ILCSD,15,1.000000,1.000000,1.000000,1.000000,1.000000,1.000000
+ICS,22,0.818182,0.600000,1.000000,0.909091,0.769231,1.000000
+ILCSE,20,0.950000,0.863636,1.000000,0.950000,0.863636,1.000000
+PMSE,20,0.450000,0.250000,0.714484,0.700000,0.500000,0.894737
+MSE,18,0.944444,0.812500,1.000000,0.777778,0.500000,1.000000
+MID,16,0.875000,0.722222,1.000000,0.937500,0.812500,1.000000
+PMID,17,0.882353,0.736842,1.000000,0.941176,0.823529,1.000000
+CID,18,0.888889,0.722222,1.000000,1.000000,1.000000,1.000000
+II,19,0.894737,0.736754,1.000000,0.947368,0.833333,1.000000
+CIE,19,0.842105,0.695652,1.000000,0.947368,0.842105,1.000000
+PMIE,17,0.882353,0.736842,1.000000,1.000000,1.000000,1.000000
+MIE,17,0.941176,0.800000,1.000000,0.941176,0.800000,1.000000

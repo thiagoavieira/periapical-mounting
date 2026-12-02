@@ -1,0 +1,23 @@
+[A] reproduction: same slot as stored 257/257, max |score - stored score| = 8.94e-07
+[A] vs first_placed_slot: per-image 0.829 (kappa 0.816) -> joint 0.883 (kappa 0.874); images changed 24, fixed 19, broken 5; difference +0.054 (95% CI +0.018 to +0.089, bootstrap over readers)
+[A] vs final_slot: per-image 0.860 (kappa 0.849) -> joint 0.911 (kappa 0.904); images changed 24, fixed 18, broken 5; difference +0.051 (95% CI +0.015 to +0.086, bootstrap over readers)
+[A] complete series (154 images): per-image 0.883 -> joint 0.922
+[A] partial series (103 images): per-image 0.748 -> joint 0.825
+[B] held-out pseudo-series (112 patient groups, series of 2 to 14 slots, median 3, about 354 images per draw, 200 draws): accuracy per-image 0.8854 -> joint 0.9403, gain +0.0549 (2.5-97.5% over draws +0.0452 to +0.0650)
+
+MSD    n=17 per-image 15/17 joint 14/17
+PMSD   n=22 per-image 11/22 joint 13/22
+ILCSD  n=15 per-image 15/15 joint 15/15
+ICS    n=22 per-image 18/22 joint 20/22
+ILCSE  n=20 per-image 19/20 joint 19/20
+PMSE   n=20 per-image 9/20 joint 14/20
+MSE    n=18 per-image 17/18 joint 14/18
+MID    n=16 per-image 14/16 joint 15/16
+PMID   n=17 per-image 15/17 joint 16/17
+CID    n=18 per-image 16/18 joint 18/18
+II     n=19 per-image 17/19 joint 18/19
+CIE    n=19 per-image 16/19 joint 18/19
+PMIE   n=17 per-image 15/17 joint 17/17
+MIE    n=17 per-image 16/17 joint 16/17
+per-image: disagreements 44; premolar placed, molar predicted 18; molar placed, premolar predicted 5
+joint: disagreements 30; premolar placed, molar predicted 9; molar placed, premolar predicted 5

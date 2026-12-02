@@ -1,0 +1,54 @@
+per-fold macro-F1 (one value per fold):
+  convnext_tiny__aug     0.8969 0.8910 0.8681 0.9071 0.8922  mean 0.8911 sd 0.0143  best epochs [31, 25, 27, 20, 40]
+  convnext_tiny__noaug   0.8922 0.8896 0.8594 0.9144 0.8941  mean 0.8899 sd 0.0197  best epochs [26, 24, 20, 58, 48]
+  coatnet_1__noaug       0.8952 0.8967 0.8583 0.9013 0.8871  mean 0.8877 sd 0.0172  best epochs [37, 44, 39, 34, 26]
+  coatnet_1__aug         0.8704 0.8908 0.8676 0.9032 0.8785  mean 0.8821 sd 0.0148  best epochs [8, 22, 36, 20, 46]
+  effnetv2_s__noaug      0.8279 0.8510 0.8244 0.8671 0.8278  mean 0.8396 sd 0.0187  best epochs [40, 45, 55, 43, 48]
+  effnet_b0__noaug       0.7800 0.7943 0.7779 0.8073 0.7852  mean 0.7889 sd 0.0121  best epochs [44, 30, 38, 34, 50]
+
+Friedman chi2=19.86 p=0.0013; Iman-Davenport F=15.44
+avg ranks: convnext_tiny__aug 1.60, convnext_tiny__noaug 2.40, coatnet_1__noaug 2.80, coatnet_1__aug 3.20, effnetv2_s__noaug 5.00, effnet_b0__noaug 6.00; CD 3.37
+max possible rank gap 5.0; CD/max = 0.67
+
+convnext_tiny__aug - coatnet_1__aug: diffs [0.0265 0.0002 0.0006 0.0039 0.0137] mean +0.0090 sd 0.0112 wins 5/5 Wilcoxon W=0 p=0.0625
+   naive bootstrap 95% [+0.0011, +0.0187]  in ROPE 62.2%  above 37.8%  below 0.0%
+   plain t 95% [-0.0050, +0.0229]
+   correlated t (rho=0.2): 95% [-0.0119, +0.0298]  P(left)=0.033 P(rope)=0.519 P(right)=0.449
+
+convnext_tiny__aug - coatnet_1__noaug: diffs [ 0.0017 -0.0057  0.0098  0.0057  0.0051] mean +0.0033 sd 0.0058 wins 4/5 Wilcoxon W=4 p=0.4375
+   naive bootstrap 95% [-0.0013, +0.0074]  in ROPE 100.0%  above 0.0%  below 0.0%
+   plain t 95% [-0.0039, +0.0105]
+   correlated t (rho=0.2): 95% [-0.0075, +0.0142]  P(left)=0.014 P(rope)=0.905 P(right)=0.081
+
+convnext_tiny__noaug - coatnet_1__noaug: diffs [-0.003  -0.0072  0.0011  0.013   0.007 ] mean +0.0022 sd 0.0080 wins 3/5 Wilcoxon W=6 p=0.8125
+   naive bootstrap 95% [-0.0038, +0.0086]  in ROPE 99.2%  above 0.8%  below 0.0%
+   plain t 95% [-0.0078, +0.0121]
+   correlated t (rho=0.2): 95% [-0.0127, +0.0171]  P(left)=0.043 P(rope)=0.847 P(right)=0.110
+
+convnext_tiny__noaug - coatnet_1__aug: diffs [ 0.0218 -0.0012 -0.0081  0.0112  0.0156] mean +0.0078 sd 0.0123 wins 3/5 Wilcoxon W=3 p=0.3125
+   naive bootstrap 95% [-0.0015, +0.0172]  in ROPE 66.5%  above 33.5%  below 0.0%
+   plain t 95% [-0.0074, +0.0231]
+   correlated t (rho=0.2): 95% [-0.0150, +0.0307]  P(left)=0.048 P(rope)=0.549 P(right)=0.403
+
+distinct bootstrap multisets of 5 values: 126
+
+Peak-picking optimism (val F1 at best epoch minus mean val F1 of epochs best-2..best+2):
+  convnext_tiny__aug     best-vs-window gap mean +0.0094   best-vs-last5 gap mean +0.0086  n_epochs_run mean 41.6
+  convnext_tiny__noaug   best-vs-window gap mean +0.0083   best-vs-last5 gap mean +0.0067  n_epochs_run mean 45.8
+  coatnet_1__noaug       best-vs-window gap mean +0.0061   best-vs-last5 gap mean +0.0049  n_epochs_run mean 49.0
+  coatnet_1__aug         best-vs-window gap mean +0.0186   best-vs-last5 gap mean +0.0144  n_epochs_run mean 39.4
+  effnetv2_s__noaug      best-vs-window gap mean +0.0059   best-vs-last5 gap mean +0.0067  n_epochs_run mean 57.4
+  effnet_b0__noaug       best-vs-window gap mean +0.0072   best-vs-last5 gap mean +0.0074  n_epochs_run mean 51.6
+
+Training time per epoch (s), from total_train_s / epochs run:
+  convnext_tiny__aug     per epoch    7.5  per fold    313
+  convnext_tiny__noaug   per epoch    7.1  per fold    324
+  coatnet_1__noaug       per epoch   10.9  per fold    533
+  coatnet_1__aug         per epoch   11.4  per fold    448
+  effnetv2_s__noaug      per epoch    8.4  per fold    482
+  effnet_b0__noaug       per epoch    8.9  per fold    457
+
+Held-out runs:
+  seed 0: n_train 2492 n_val 367 best_epoch 12 internal-val F1 0.8678 test F1 0.8775
+  seed 1: n_train 2506 n_val 367 best_epoch 43 internal-val F1 0.9110 test F1 0.8901
+  seed 2: n_train 2604 n_val 367 best_epoch 40 internal-val F1 0.8897 test F1 0.8793

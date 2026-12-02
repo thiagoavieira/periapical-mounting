@@ -1,0 +1,26 @@
+Protocol: image-weighted first-placement agreement; paired reader-cluster bootstrap,
+5000 draws, seed 0, pooling each sampled reader's retained images.
+Exclusion criterion fixed before inspecting this sensitivity's outcomes: repeated
+decoded pixels within a series. Whole series excluded.
+Excluded series 16: 14 images, 13 distinct pixels.
+Full pilot (reproduction): 24 series, 11 readers, 257 images
+  Per-image 213/257 = 82.9%; joint 227/257 = 88.3%
+  Paired gain 5.4 pp; percentile 95% CI [1.8, 8.9]
+  Gained agreement 19; lost agreement 5
+No within-series pixel repetitions: 23 series, 11 readers, 243 images
+  Per-image 201/243 = 82.7%; joint 215/243 = 88.5%
+  Paired gain 5.8 pp; percentile 95% CI [1.9, 9.3]
+  Gained agreement 18; lost agreement 4
+This post-hoc sensitivity retains repeated radiographs across series.
+Absence of identical pixels does not verify one image per slot or clinical correctness.
+The decoder choice and this sensitivity are exploratory, not an independent validation.
+
+Pixel-identity unique images=242; pixel-based retained mask equals score-proxy mask=True.
+all: n=257, per-image=213/257 (82.9%), joint=227/257 (88.3%), gain=5.4 pp [reader-bootstrap 95% 1.8, 8.9]
+unique radiographs, original-series decoding: n=242, per-image=200/242 (82.6%), joint=214/242 (88.4%), gain=5.8 pp [reader-bootstrap 95% 2.1, 9.3]
+complete: n=154, per-image=136/154 (88.3%), joint=142/154 (92.2%), gain=3.9 pp [reader-bootstrap 95% 0.0, 8.4]
+partial: n=103, per-image=77/103 (74.8%), joint=85/103 (82.5%), gain=7.8 pp [reader-bootstrap 95% 2.9, 12.7]
+Collision flags 47: 25 disagreements; equal-budget lowest scores 19 disagreements.
+Pilot first placements with repeated reference slots: 4
+Whole-series exact first-placement agreement: 4/24 -> 9/24; series improved=11, unchanged=12, worsened=1.
+Per-slot point estimates have only 15-22 images and are descriptive.
