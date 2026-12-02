@@ -106,7 +106,7 @@ docs/DATA.md              data layout, environment variables, released files
 
 ## Citation
 
-Please cite the paper (reference to be added) and, for the software, `CITATION.cff`. DOI: to be added.
+Companion code of *Mounting Full-Mouth Periapical Series with Deep Learning: Blind Agreement with Radiologists* (ACM SAC 2027). The joint assignment was defined after the pilot, so its gain is exploratory. GitHub's "Cite this repository" reads `CITATION.cff`; a DOI will be added with the first archived release.
 
 ## License
 
