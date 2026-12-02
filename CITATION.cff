@@ -6,6 +6,18 @@ authors:
     given-names: "Thiago A. V."
     orcid: "https://orcid.org/0009-0002-3525-9488"
     affiliation: "University of São Paulo"
+  - family-names: "Macedo"
+    given-names: "Alessandra A."
+    orcid: "https://orcid.org/0000-0001-5271-3086"
+    affiliation: "University of São Paulo"
+version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "periapical-mounting: code and results for region classification and joint slot assignment of periapical radiographs"
+authors:
+  - family-names: "de Matos"
+    given-names: "Thiago A. V."
+    orcid: "https://orcid.org/0009-0002-3525-9488"
+    affiliation: "University of São Paulo"
   - family-names: "Bauman"
     given-names: "João D."
     orcid: "https://orcid.org/0009-0001-8441-8484"
@@ -26,7 +38,7 @@ authors:
     given-names: "Alessandra A."
     orcid: "https://orcid.org/0000-0001-5271-3086"
     affiliation: "University of São Paulo"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-04"
 repository-code: "https://github.com/thiagoavieira/periapical-mounting"
 type: software
