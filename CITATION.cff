@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "periapical-mounting: code and results for region classification and joint slot assignment of periapical radiographs"
+authors:
+  - family-names: "TO BE FILLED"
+    given-names: "TO BE FILLED"
+version: "1.0.0"
+doi: "TO BE FILLED"
+date-released: "TO BE FILLED"
+repository-code: "TO BE FILLED"
+type: software
+license: MIT
+keywords:
+  - periapical radiograph
+  - dental radiography
+  - deep learning
+  - full-mouth series
+  - Hungarian algorithm

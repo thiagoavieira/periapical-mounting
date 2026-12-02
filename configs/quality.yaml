@@ -1,0 +1,33 @@
+# Adequate/inadequate classifier on the same radiographs (quality task).
+task: quality
+label_column: adequacy
+classes: [adequate, inadequate]
+
+models:
+  convnext_tiny:
+    timm_id: convnext_tiny.fb_in22k_ft_in1k
+    input_size: 224
+    batch_size: 96
+    params_m: 28.6
+
+split:
+  folds: 5
+  seed: 0
+  seeds: [0]
+  test_frac: 0.15
+  neardup_hamming: 6
+  balance_train: none        # about 2:1, undersampling would discard half of the adequate images
+  class_weights: true        # cross-entropy weighted by inverse class frequency instead
+
+training:
+  lr: 3.0e-4
+  weight_decay: 0.05
+  epochs: 60
+  patience: 12
+  warmup_epochs: 3
+  label_smoothing: 0.1
+  drop_path: 0.1
+  workers: 8
+  amp: true
+  channels_last: true
+  val_grouped: false

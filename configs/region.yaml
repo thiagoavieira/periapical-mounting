@@ -1,0 +1,50 @@
+# 14-slot region classifier.
+task: region
+label_column: area
+
+models:
+  effnetv2_s:
+    timm_id: tf_efficientnetv2_s.in21k_ft_in1k
+    input_size: 256
+    batch_size: 72
+    params_m: 21.5
+  convnext_tiny:
+    timm_id: convnext_tiny.fb_in22k_ft_in1k
+    input_size: 224
+    batch_size: 96
+    params_m: 28.6
+  coatnet_1:
+    timm_id: coatnet_rmlp_1_rw2_224.sw_in12k_ft_in1k
+    input_size: 224
+    batch_size: 40
+    params_m: 41.7
+  effnet_b0:
+    timm_id: tf_efficientnet_b0.ns_jft_in1k
+    input_size: 224
+    batch_size: 160
+    params_m: 5.3
+
+split:
+  folds: 5
+  seed: 0
+  seeds: [0]
+  test_frac: 0.15
+  neardup_hamming: 6
+  balance_train: undersample_min   # training set cut to the smallest class; validation stays natural
+  class_weights: false
+
+training:
+  lr: 3.0e-4
+  weight_decay: 0.05
+  epochs: 60
+  patience: 12
+  warmup_epochs: 3
+  label_smoothing: 0.1
+  drop_path: 0.1
+  workers: 8
+  amp: true
+  channels_last: true
+  # Held-out runs carve an internal validation set out of the cross-validation pool, used for early
+  # stopping. false draws it image by image (headline table); true draws whole groups, so no patient
+  # or near-duplicate is on both sides (grouped-validation retrain). Override with --val-grouped.
+  val_grouped: false
